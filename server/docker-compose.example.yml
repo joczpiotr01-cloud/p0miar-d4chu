@@ -1,0 +1,18 @@
+services:
+  api:
+    build: .
+    restart: unless-stopped
+    environment:
+      - API_TOKEN=ZMIEN_NA_WLASNY_TOKEN
+    volumes:
+      - lidar-cache:/data/cache
+    ports:
+      - "8000:8000"
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate --url http://api:8000
+    depends_on:
+      - api
+volumes:
+  lidar-cache:
